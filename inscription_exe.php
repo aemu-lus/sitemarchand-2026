@@ -35,7 +35,7 @@ const MDP_MAX    = 72;
 function redirigerErreur(string $message): void
 {
     header('Location: index.php?page=inscription&erreur=' . urlencode($message));
-    exit;
+    exit();
 }
 
 /**
@@ -156,7 +156,7 @@ try {
 
     if ($resultat) {
         header('Location: index.php?page=connexionClient&info=' . urlencode('Inscription réussie. Veuillez vous authentifier'));
-        exit;
+        exit();
     }
     redirigerErreur("Un problème est survenu lors de l'inscription");
 } catch (PDOException $e) {

@@ -40,7 +40,7 @@ const MDP_MAX    = 72;
 function redirigerEchec(string $message = 'Identifiant ou mot de passe incorrect'): void
 {
     header('Location: index.php?page=connexionClient&erreur=' . urlencode($message));
-    exit;
+    exit();
 }
 
 // Adresse IP du visiteur, écrite dans chaque ligne du journal
@@ -104,4 +104,3 @@ $_SESSION['PRENOM']   = $client['PRENOM'];
 error_log('AUTH | INFO | Connexion réussie (IDCLIENT=' . $client['IDCLIENT'] . ') | ip=' . $ip . ' | utilisateur=' . $pseudoLog);
 
 header('Location: index.php?page=produits');
-exit;

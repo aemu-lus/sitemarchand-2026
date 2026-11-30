@@ -12,6 +12,7 @@ if (isset($_SESSION['IDCLIENT'])){
     $idClient = $_SESSION['IDCLIENT'];
 } else {
     header("location:index.php?page=connexionClient&&erreur=Connexion requise");
+    exit();
 }
 
 try {

@@ -35,7 +35,7 @@ const MDP_MAX   = 72;
 function redirigerEchec(string $message = 'Echec de connexion'): void
 {
     header('Location: index.php?page=connexion&erreur=' . urlencode($message));
-    exit;
+    exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -69,6 +69,5 @@ if ($user && verifier_mdp($mdp, $user['mdp_hash'], $user['mdp_salt'])) {
     $_SESSION['role']  = $user['role'];
 
     header('Location: index.php?page=admin');
-    exit;
-}
+    }
 redirigerEchec();
