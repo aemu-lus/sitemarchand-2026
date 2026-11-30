@@ -12,6 +12,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
+
 /**
  * Hache un mot de passe.
  *
@@ -21,8 +22,9 @@ $dotenv->load();
  */
 function hasher_mdp(string $mdp): string
 {
-    $mdp_poivre = hash_hmac('sha256', $mdp, $_ENV['hashKey']);
-    return password_hash($mdp_poivre, PASSWORD_DEFAULT);
+    $salt = bin2hex(random_bytes(16));
+    $mdp_poivre = hash_hmac('sha256', $salt, $mdp, $_ENV['hashKey']);
+    return password_hash($mdp_poivre, PASSWORD_ARGON2ID);
 }
 
 /**
@@ -33,9 +35,9 @@ function hasher_mdp(string $mdp): string
  *
  * @return bool true si le mot de passe correspond au hash.
  */
-function verifier_mdp(string $mdp, string $hash): bool
+function verifier_mdp(string $mdp, string $hash, string $salt): bool
 {
-    $mdp_poivre = hash_hmac('sha256', $mdp, $_ENV['hashKey']);
+    $mdp_poivre = hash_hmac('sha256', $salt, $mdp, $_ENV['hashKey']);
     return password_verify($mdp_poivre, $hash);
 }
 
