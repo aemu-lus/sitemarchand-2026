@@ -18,13 +18,17 @@ $dotenv->load();
  *
  * @param string $mdp Mot de passe en clair.
  *
- * @return string Hash à stocker en base (colonne de 255 caractères conseillée).
+ * @return array{hash: string, salt: string} Hash et sel à stocker en base.
  */
-function hasher_mdp(string $mdp): string
+function hasher_mdp(string $mdp): array
 {
-    $salt = bin2hex(random_bytes(16));
-    $mdp_poivre = hash_hmac('sha256', $salt, $mdp, $_ENV['hashKey']);
-    return password_hash($mdp_poivre, PASSWORD_ARGON2ID);
+    $salt = bin2hex(random_bytes(16)); // 32 caractères hexadécimaux
+    $mdp_poivre = hash_hmac('sha256', $salt . $mdp, $_ENV['hashKey']);
+
+    return [
+        'hash' => password_hash($mdp_poivre, PASSWORD_ARGON2ID),
+        'salt' => $salt,
+    ];
 }
 
 /**
@@ -37,7 +41,7 @@ function hasher_mdp(string $mdp): string
  */
 function verifier_mdp(string $mdp, string $hash, string $salt): bool
 {
-    $mdp_poivre = hash_hmac('sha256', $salt, $mdp, $_ENV['hashKey']);
+    $mdp_poivre = hash_hmac('sha256', $salt . $mdp, $_ENV['hashKey']);
     return password_verify($mdp_poivre, $hash);
 }
 
