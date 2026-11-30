@@ -55,7 +55,7 @@ if (
 
 try {
     $statement = $mon_pdo->prepare(
-        'SELECT login, mdp_hash, nom, role FROM users WHERE login = :login'
+        'SELECT login, mdp_hash, mdp_salt, nom, role FROM users WHERE login = :login'
     );
     $statement->execute([':login' => $login]);
     $user = $statement->fetch(PDO::FETCH_ASSOC);
@@ -64,8 +64,7 @@ try {
     redirigerEchec('Un problème est survenu lors de la connexion');
 }
 
-if ($user && verifier_mdp($mdp, $user['mdp_hash'])) {
-    session_regenerate_id(true); 
+if ($user && verifier_mdp($mdp, $user['mdp_hash'], $user['mdp_salt'])) {
     $_SESSION['login'] = $user['login'];
     $_SESSION['role']  = $user['role'];
 

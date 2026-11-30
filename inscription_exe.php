@@ -129,34 +129,36 @@ if (!empty($erreurs)) {
     redirigerErreur(implode(' / ', $erreurs));
 }
 
-// 4. Protection des secrets : hachage du mdp, chiffrement du mail et du téléphone
-$mdpHash     = hasher_mdp($mdp);
+// 4. Protection des secrets : hachage du mdp (hash + sel), chiffrement du mail et du téléphone
+$secret      = hasher_mdp($mdp);
 $mailChiffre = chiffrer_donnee($mail, $_ENV['chiffreKey']);
 $telChiffre  = chiffrer_donnee($coordonnees['tel'], $_ENV['chiffreKey']);
 
-if ($mdpHash === false || $mailChiffre === false || $telChiffre === false) {
+if ($secret['hash'] === false || $mailChiffre === false || $telChiffre === false) {
     error_log('inscription_exe.php : échec du hachage ou du chiffrement');
     redirigerErreur("Un problème est survenu lors de l'inscription");
 }
 
 // 5. Insertion (requête préparée)
 try {
-    $requete = "INSERT INTO client (NOMCLI, PRENOM, PSEUDO, MDP, MAIL, TEL)
-                VALUES (:nom, :prenom, :pseudo, :mdp, :mail, :telephone)";
+    $requete = "INSERT INTO client (NOMCLI, PRENOM, PSEUDO, MDP, MDP_SALT, MAIL, TEL)
+                VALUES (:nom, :prenom, :pseudo, :mdp, :salt, :mail, :telephone)";
     $statement = $mon_pdo->prepare($requete);
     $resultat = $statement->execute([
         ':nom'       => $nom,
         ':prenom'    => $prenom,
         ':pseudo'    => $pseudo,
-        ':mdp'       => $mdpHash,
+        ':mdp'       => $secret['hash'],
+        ':salt'      => $secret['salt'],
         ':mail'      => $mailChiffre,
         ':telephone' => $telChiffre,
     ]);
+
     if ($resultat) {
-    header('Location: index.php?page=connexionClient&info=' . urlencode('Inscription réussie. Veuillez vous authentifier'));
-    exit;
-}
-redirigerErreur("Un problème est survenu lors de l'inscription");
+        header('Location: index.php?page=connexionClient&info=' . urlencode('Inscription réussie. Veuillez vous authentifier'));
+        exit;
+    }
+    redirigerErreur("Un problème est survenu lors de l'inscription");
 } catch (PDOException $e) {
     error_log('inscription_exe.php : ' . $e->getMessage());
     if ($e->getCode() === '23000') { // filet de sécurité : pseudo déjà pris
