@@ -7,11 +7,17 @@ $idProduit = $_POST['idProduit'] ?? '';
 $quantite = $_POST['quantite'] ?? '';
 
 
+$idProduit = filter_input(INPUT_POST, 'idProduit', FILTER_VALIDATE_INT);
 
-if (isset($_SESSION['IDCLIENT'])){
+if ($idProduit === false || $idProduit === null || $idProduit <= 0) {
+    header("Location: index.php");
+    exit;
+}
+
+if (isset($_SESSION['IDCLIENT'])) {
     $idClient = $_SESSION['IDCLIENT'];
 } else {
-    header("location:index.php?page=connexionClient&&erreur=Connexion requise");
+    header("location:index.php?page=connexionClient&&erreur=" . urlencode("Connexion requise"));
     exit();
 }
 
@@ -69,11 +75,12 @@ try {
     echo "Erreur SQL : " . $e->getMessage();
     exit();
 }
+$_SESSION['flash_info'] = "Article ajouté au panier";
+$_SESSION['flash_erreur'] = "Erreur lors de l'ajout";
 
 if ($resultat) {
-    header("location:index.php?page=produits_details&&idProduit=$idProduit&&info=Article ajouté au panier");
+    header("Location: index.php?page=produits_details&idProduit=" . $idProduit);
 } else {
-    header("location:index.php?page=produits_details&&idProduit=$idProduit&&erreur=Erreur lors de l'ajout");
+    header("Location: index.php?page=produits_details&idProduit=" . (int)$idProduit);
 }
 exit();
-?>

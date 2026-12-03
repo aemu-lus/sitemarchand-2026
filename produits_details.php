@@ -8,6 +8,19 @@ if (isset($_GET['idProduit'])) {
 $statement = $mon_pdo->prepare("SELECT NOMPROD, NOMIMAGE, DESCRIPTION, PRIX, STOCK FROM `produit` WHERE IDPRODUIT = :id");
 $statement->execute([':id' => $idProduit]);
 $resultat = $statement->fetch();
+session_start();
+
+// Affichage du succès
+if (isset($_SESSION['flash_info'])) {
+    echo '<div class="alert alert-success">' . htmlspecialchars($_SESSION['flash_info'], ENT_QUOTES, 'UTF-8') . '</div>';
+    unset($_SESSION['flash_info']);
+}
+
+// Affichage de l'erreur
+if (isset($_SESSION['flash_erreur'])) {
+    echo '<div class="alert alert-danger">' . htmlspecialchars($_SESSION['flash_erreur'], ENT_QUOTES, 'UTF-8') . '</div>';
+    unset($_SESSION['flash_erreur']);
+}
 
 ?>
 
