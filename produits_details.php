@@ -8,7 +8,7 @@ if (isset($_GET['idProduit'])) {
 $statement = $mon_pdo->prepare("SELECT NOMPROD, NOMIMAGE, DESCRIPTION, PRIX, STOCK FROM `produit` WHERE IDPRODUIT = :id");
 $statement->execute([':id' => $idProduit]);
 $resultat = $statement->fetch();
-session_start();
+//session_start();
 
 // Affichage du succès
 if (isset($_SESSION['flash_info'])) {
