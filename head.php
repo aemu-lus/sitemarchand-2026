@@ -21,11 +21,11 @@
 
 <body>
         <?php
-        $tmpPath = __DIR__ . '/tmp';
-        if (is_dir($tmpPath)) {
-                session_save_path($tmpPath);
-        }
-        session_start();
+        // $tmpPath = __DIR__ . '/tmp';
+        // if (is_dir($tmpPath)) {
+        //         session_save_path($tmpPath);
+        // }
+        // session_start();
         if (isset($_SESSION['login']) || isset($_SESSION['IDCLIENT'])) {
                 $connecte = true;
         } else {

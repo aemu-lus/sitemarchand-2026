@@ -11,8 +11,11 @@
 /var/cache/*
 /storage/logs/*
 /storage/framework/cache/*
+/.vs/
+/.vscode/
 /tmp/
 *.log
+php.ini
 
 # Tests et couverture
 /coverage/

@@ -1,5 +1,5 @@
 <?php
-require_once("info_bdd.php"); ?>
+require_once __DIR__ . '/../info_bdd.php'; ?>
 <?php
         if (isset($_GET['erreur'])) {
             $erreur = $_GET['erreur'];

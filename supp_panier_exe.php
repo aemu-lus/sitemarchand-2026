@@ -10,9 +10,9 @@ $res = $stmt->execute([
     'idCommande' => $idCommande, 
     'idProduit' => $idProduit]);
 if ($res){
-    header("location:index.php?page=panier&info=L'article a bien été supprimé du panier");
+    header("location:index.php?page=panier&info=" . urldecode("L'article a bien été supprimé du panier"));
 } else {
-    header("location:index.php?page=panier&erreur=Problème de suppression");
+    header("location:index.php?page=panier&erreur=" . urldecode("Problème de suppression"));
 }
 
 ?>

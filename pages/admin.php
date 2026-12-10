@@ -1,5 +1,5 @@
 <?php
-require_once("info_bdd.php"); ?>
+require_once __DIR__ . '/../info_bdd.php'; ?>
 <h1 class="container text-center">Administation
     <i class="bi bi-person-gear"></i>
 </h1>

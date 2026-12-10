@@ -1,15 +1,34 @@
 <?php
-require_once("info_bdd.php");
+// session_start();
+require_once __DIR__ . '/../info_bdd.php';;
 
+// 1. REMPLACEMENT DE L'ANCIEN IF : Validation stricte de l'ID avant toute requête
+$idProduit = filter_input(INPUT_GET, 'idProduit', FILTER_VALIDATE_INT);
 
-if (isset($_GET['idProduit'])) {
-    $idProduit = $_GET['idProduit'];
+if ($idProduit === false || $idProduit === null || $idProduit <= 0) {
+    header('Location: index.php');
+    exit;
 }
 $statement = $mon_pdo->prepare("SELECT NOMPROD, NOMIMAGE, DESCRIPTION, PRIX, STOCK FROM `produit` WHERE IDPRODUIT = :id");
 $statement->execute([':id' => $idProduit]);
 $resultat = $statement->fetch();
 
+// 3. Vérification bonus : si l'ID est un nombre valide (ex: 9999) mais n'existe pas en base
+if (!$resultat) {
+    header('Location: index.php');
+    exit;
+}
+if (isset($_SESSION['flash_info'])) {
+    echo '<div class="alert alert-success">' . htmlspecialchars($_SESSION['flash_info'], ENT_QUOTES, 'UTF-8') . '</div>';
+    unset($_SESSION['flash_info']);
+}
+
+if (isset($_SESSION['flash_erreur'])) {
+    echo '<div class="alert alert-danger">' . htmlspecialchars($_SESSION['flash_erreur'], ENT_QUOTES, 'UTF-8') . '</div>';
+    unset($_SESSION['flash_erreur']);
+}
 ?>
+
 
 
 <div class="container py-5">

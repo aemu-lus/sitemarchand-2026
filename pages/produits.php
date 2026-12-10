@@ -1,5 +1,5 @@
 <?php
-require_once("info_bdd.php");
+require_once __DIR__ . '/../info_bdd.php';
 
 
 $requete_sql = "SELECT NOMPROD, NOMIMAGE, IDPRODUIT FROM `produit`;";
