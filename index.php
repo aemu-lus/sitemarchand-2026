@@ -5,7 +5,7 @@ $page = $_GET['page'] ?? 'accueil';
 if (
     !is_string($page) ||
     !preg_match('/^[A-Za-z0-9_-]{1,50}$/D', $page) ||
-    !is_file(__DIR__ . '/pages/' . $page . '.php')
+    !is_file(__DIR__ . $page . '.php')
 ) {
     require __DIR__ . '/404.php'; // envoie le code 404 et affiche la page d'erreur
     exit();
