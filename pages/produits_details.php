@@ -1,7 +1,6 @@
 <?php
 // session_start();
-
-require_once("info_bdd.php");
+require_once __DIR__ . '/../info_bdd.php';;
 
 // 1. REMPLACEMENT DE L'ANCIEN IF : Validation stricte de l'ID avant toute requête
 $idProduit = filter_input(INPUT_GET, 'idProduit', FILTER_VALIDATE_INT);
