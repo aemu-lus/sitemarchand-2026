@@ -11,6 +11,6 @@ http_response_code(404);
 <body>
     <h1>Oups, page introuvable</h1>
     <p>La ressource que vous recherchez n'existe pas ou a été déplacée.</p>
-    <a href="/">Retour à l'accueil</a>
+    <a href="accueil.php">Retour à l'accueil</a>
 </body>
 </html>
