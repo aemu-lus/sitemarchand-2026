@@ -2,11 +2,17 @@
 $page = $_GET['page'] ?? 'accueil';
 
 
-$pagesAutorisees = ['admin', 'connexion', 'connexionClient', 'contact', 'historique_commandes', 'inscription', 'mentions_legales', 'panier', 'produits_details', 'produits'];
-if (!is_string($page) || !in_array($page, $pagesAutorisees, true)) {
+if (
+    !is_string($page) ||
+    !preg_match('/^[A-Za-z0-9_-]{1,50}$/D', $page) ||
+    !is_file(__DIR__ . '/pages/' . $page . '.php')
+) {
     require __DIR__ . '/404.php'; // envoie le code 404 et affiche la page d'erreur
     exit();
 }
+
+// plus loin, à l'endroit où la page s'affiche
+include __DIR__ . '/pages/' . $page . '.php';
 
 
 include './head.php';
