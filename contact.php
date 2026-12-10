@@ -1,4 +1,3 @@
-
 <div class="container">
     <h1>Page de contact</h1>
     <div class="row">
@@ -21,6 +20,12 @@
 
         <div id="messageErreur" class="erreur"></div><br>
 
-        <button type="button" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill" onclick="verifierSaisie()">Valider</button>
+        <div class="captcha-container">
+            <canvas id="captchaCanvas" width="200" height="70"></canvas>
+            <button id="refreshBtn" type="button">↻</button>
+
+            <input type="text" id="userInput" placeholder="Entrez le texte" autocomplete="off" />
+            <button id="validateBtn" type="button">Valider</button>
+            <p id="message"></p>
+        </div>
     </div>
-  
