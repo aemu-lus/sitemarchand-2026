@@ -31,4 +31,5 @@
             <button id="validateBtn" type="button">Valider</button>
             <p id="message"></p>
         </div>
+        <script src="contact.js"></script>
     </div>
