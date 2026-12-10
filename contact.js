@@ -18,20 +18,19 @@ function verifierSaisie() {
 
     /**
  * Génère une chaîne de caractères aléatoire sans caractères ambigus.
- * @param {number} length - La longueur souhaitée du CAPTCHA (6 par défaut).
+ *
  * @returns {string} Le texte généré.
  */
-    function generateRandomText(length = 6) {
-        // Alphabet excluant : 0, O, 1, I, l, 2, Z, 5, S, 8, B
-        const allowedChars = 'ACDEFGHJKLMNPQRTUVWXY34679abcdefghijkmnopqrstuvwxyz';
-        let result = '';
-
-        for (let i = 0; i < length; i++) {
-            const randomIndex = Math.floor(Math.random() * allowedChars.length);
-            result += allowedChars[randomIndex];
+    function generateRandomText() {
+        const caracteres = 'ACDEFGHJKMNPQRTUVWXY346789';
+        const longueur = 6;
+        const aleatoire = new Uint32Array(longueur);
+        crypto.getRandomValues(aleatoire); // plus imprévisible que Math.random()
+        let texte = '';
+        for (let i = 0; i < longueur; i++) {
+            texte += caracteres[aleatoire[i] % caracteres.length];
         }
-
-        return result;
+        return texte;
     }
 
 
@@ -83,6 +82,48 @@ function verifierSaisie() {
         } else {
             alert("Connexion reussie");
             location.href = "admin.html";
+        }
+
+        function validateCaptcha() {
+            if (userInput.value.trim().toUpperCase() === currentCaptcha) {
+                captchaOk = true;
+                message.textContent = 'Captcha valide';
+                message.style.color = 'green';
+                // Envoie le formulaire : onsubmit revérifie les coordonnées avant l'envoi réel
+                document.getElementById('formContact').requestSubmit();
+            } else {
+                captchaOk = false;
+                message.textContent = 'Captcha incorrect, réessayez';
+                message.style.color = 'red';
+                userInput.value = '';
+                drawCaptcha();
+            }
+        }
+
+
+        // Appelée à l'envoi du formulaire de contact : coordonnées valides ET captcha validé
+        function verifierFormulaireContact() {
+            if (!verifierCoordonnees()) {
+                return false;
+            }
+            if (!captchaOk) {
+                document.getElementById('messageErreur').textContent = 'Veuillez valider le captcha avant d\'envoyer le message';
+                return false;
+            }
+            return true;
+        }
+
+
+        // Initialisation (seulement sur la page qui contient le captcha)
+        if (canvas) {
+            drawCaptcha();
+            refreshBtn.addEventListener('click', function () {
+                captchaOk = false;
+                userInput.value = '';
+                message.textContent = '';
+                drawCaptcha();
+            });
+            validateBtn.addEventListener('click', validateCaptcha);
         }
 
     }
