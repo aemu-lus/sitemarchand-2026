@@ -16,6 +16,6 @@ include __DIR__ . '/pages/' . $page . '.php';
 
 
 include './head.php';
-include $page.'.php';
+include '/pages/' . $page . '.php';
 include './footer.php';
 ?>
