@@ -1,9 +1,8 @@
 <?php
-
 session_save_path(__DIR__ . '/tmp');
 session_start();
-$page = $_GET['page'] ?? 'accueil';
 
+$page = $_GET['page'] ?? 'accueil';
 
 if (
     !is_string($page) ||
@@ -14,11 +13,7 @@ if (
     exit();
 }
 
-// plus loin, à l'endroit où la page s'affiche
+include __DIR__ . '/head.php';
 include __DIR__ . '/pages/' . $page . '.php';
-
-
-include './head.php';
-include '/pages/' . $page . '.php';
-include './footer.php';
+include __DIR__ . '/footer.php';
 ?>
