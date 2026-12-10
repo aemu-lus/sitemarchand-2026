@@ -1,4 +1,7 @@
 <?php
+
+session_save_path(__DIR__ . '/tmp');
+session_start();
 $page = $_GET['page'] ?? 'accueil';
 
 
